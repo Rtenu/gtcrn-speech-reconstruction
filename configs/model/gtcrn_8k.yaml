@@ -1,0 +1,6 @@
+name: gtcrn_8k
+# Fixed minimal changes to upstream 16k architecture:
+low_bands: 33
+high_erb_bands: 32
+encoder_channels: 16
+dpgrnn_blocks: 2

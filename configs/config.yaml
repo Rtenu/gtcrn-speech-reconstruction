@@ -1,0 +1,17 @@
+# Root composition: change a group via "training=authors", "data=voicebank", etc.
+defaults:
+  - model: gtcrn_8k
+  - audio: narrowband
+  - data: voicebank
+  - training: authors
+  - tracking: mlflow
+  - inference: default
+  - export: default
+  - _self_
+
+action: train
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/${now:%Y-%m-%d}/${now:%H-%M-%S}

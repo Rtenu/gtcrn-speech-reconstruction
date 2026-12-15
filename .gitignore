@@ -1,0 +1,51 @@
+# Python baseline
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+.env
+.env.*
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Huge audio datasets and exported weights are never committed
+/data/downloads/
+/data/raw/
+/data/processed/
+/checkpoints/
+/artifacts/
+/outputs/
+/plots/*
+!/plots/.gitkeep
+/mlflow.db
+/mlruns/
+# DVC internal cache
+.dvc/cache/
+.dvc/tmp/
+# DVC remote data storage must not enter Git
+/dvc_storage/
+# Poetry's machine-local preferences
+poetry.toml
+# Local MLflow artifacts
+/mlartifacts/
+# Explicit shell-training scratch
+/_smoke/

@@ -1,0 +1,58 @@
+[project]
+name = "gtcrn-speech-reconstruction"
+version = "0.1.0"
+description = "GTCRN 8 kHz speech enhancement with reproducible MLOps pipelines"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Educational speech reconstruction project"}]
+license = {text = "MIT"}
+dependencies = [
+    "torch>=2.7,<2.11",
+    "lightning>=2.5,<2.7",
+    "numpy>=1.26,<2.4",
+    "scipy>=1.13,<2.0",
+    "soundfile>=0.12,<0.14",
+    "hydra-core>=1.3.2,<1.4",
+    "dvc>=3.50,<4.0",
+    "mlflow>=3.0,<4.0",
+    "matplotlib>=3.9,<4.0",
+    "pystoi>=0.4.1,<1.0",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0,<3.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{include = "industrial_speech_reconstruction"}]
+
+[tool.poetry.group.dev]
+optional = false
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3,<10.0"
+pre-commit = ">=4.0,<5.0"
+
+[tool.poetry.group.export]
+optional = true
+
+[tool.poetry.group.export.dependencies]
+onnx = ">=1.16,<2.0"
+onnxruntime = ">=1.19,<2.0"
+
+[tool.poetry.group.serving]
+optional = true
+
+[tool.poetry.group.serving.dependencies]
+tritonclient = {version = ">=2.49,<3.0", extras = ["http"]}
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

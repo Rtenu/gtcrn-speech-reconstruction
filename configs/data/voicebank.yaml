@@ -1,0 +1,9 @@
+source_url: https://datashare.ed.ac.uk/items/6ed35425-bf14-4d2b-93a1-0a4984952757
+raw_dir: data/raw
+archive_dir: data/downloads
+processed_dir: data/processed
+download_if_missing: true
+add_to_dvc: true
+seed: 42
+validation_fraction: 0.1
+max_alignment_error_ms: 100

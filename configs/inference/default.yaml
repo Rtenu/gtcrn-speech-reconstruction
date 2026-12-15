@@ -1,0 +1,5 @@
+# Empty means pick first noisy example from preprocessed official test set.
+input_audio: ""
+output_audio: outputs/enhanced.wav
+checkpoint: checkpoints/last.ckpt
+device: auto

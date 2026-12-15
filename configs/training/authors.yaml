@@ -1,0 +1,23 @@
+# From Rong et al., ICASSP 2024, VCTK-DEMAND: Adam, LR=0.001, batch=4;
+# ReduceLROnPlateau halve LR after 5 epochs without val-loss improvement.
+batch_size: 4
+learning_rate: 0.001
+scheduler_factor: 0.5
+scheduler_patience: 5
+# Our implementation choices (NOT verified as original-author values):
+epochs: 100
+segment_seconds: 4.0
+workers: 4
+precision: 32-true
+gradient_clip_val: 1.0
+seed: 42
+deterministic: false
+device: auto
+metric_batches: 8
+checkpoint_every_n_epochs: 2
+checkpoint_dir: checkpoints
+resume: true
+log_every_n_steps: 10
+max_examples: 0
+limit_train_batches: 1.0
+limit_val_batches: 1.0

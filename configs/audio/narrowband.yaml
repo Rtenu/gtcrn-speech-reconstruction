@@ -1,0 +1,5 @@
+sample_rate: 8000
+n_fft: 256
+hop_length: 128
+window_length: 256
+external_frame_samples: 160

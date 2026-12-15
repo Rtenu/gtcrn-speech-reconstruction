@@ -1,0 +1,20 @@
+name: "gtcrn_8k"
+backend: "onnxruntime"
+max_batch_size: 0
+input [
+  {
+    name: "noisy_spectrum"
+    data_type: TYPE_FP32
+    dims: [1, 129, -1, 2]
+  }
+]
+output [
+  {
+    name: "enhanced_spectrum"
+    data_type: TYPE_FP32
+    dims: [1, 129, -1, 2]
+  }
+]
+instance_group [
+  { kind: KIND_GPU, count: 1 }
+]

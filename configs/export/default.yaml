@@ -1,0 +1,4 @@
+checkpoint: checkpoints/last.ckpt
+onnx_path: artifacts/gtcrn_8k.onnx
+opset: 17
+frames: 16
