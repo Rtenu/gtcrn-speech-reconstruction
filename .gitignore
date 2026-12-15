@@ -36,6 +36,8 @@ Thumbs.db
 /outputs/
 /plots/*
 !/plots/.gitkeep
+!/plots/readme/
+!/plots/readme/*.png
 /mlflow.db
 /mlruns/
 # DVC internal cache
