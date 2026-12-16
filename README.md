@@ -66,18 +66,15 @@ sudo apt install libatomic1
 
 Если библиотека уже установлена, `apt` сообщит, что пакет имеет актуальную версию. Дополнительно устанавливать системный `nodejs` или `npm` не требуется — окружением Prettier управляет `pre-commit`. Если эту зависимость не установить и появится сообщение `libatomic.so.1: cannot open shared object file`, проверка остановится до запуска Prettier. После установки нужно повторить `poetry run pre-commit run -a`.
 
-Инициализация Git/DVC:
+Настройка инструментов проверки:
 
 ```bash
-git init -b main
-poetry run dvc init
-poetry run dvc remote add -d storage ../gtcrn-dvc-storage
+#устанавить соответствующий Git hook в каталог .git/hooks/
 poetry run pre-commit install
-git add .
+
+#запустить все настроенные проверки по всем отслеживаемым Git файлам
 poetry run pre-commit run -a
 ```
-
-Локальное DVC-хранилище расположено за пределами репозитория и будет создано автоматически при первой записи DVC. Оно не доступно другим компьютерам, поэтому предусмотрена загрузка исходных публичных данных при отсутствии DVC remote.
 
 ### Train — подготовка и обучение
 
